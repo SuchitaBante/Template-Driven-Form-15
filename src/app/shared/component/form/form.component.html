@@ -1,0 +1,118 @@
+<div class="container">
+    <div class="card">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>Passport Application Form </h3>
+        </div>
+        <div class="card-body">
+            <form #passportForm="ngForm" (ngSubmit)="onSubmit(passportForm)">
+
+                <div class="form-group mb-3">
+                    <label>Full Name*</label>
+                    <input type="text" class="form-control" name="fullName" ngModel required #fullName="ngModel">
+                    <small class="text-danger" *ngIf="fullName.invalid && fullName.touched">
+                        Full Name is required
+                    </small>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Email*</label>
+                    <input type="text" class="form-control" name="email" ngModel required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Mobile No*</label>
+                    <input type="text" class="form-control" name="mobileNo" required pattern="[0-9]{10}$">
+                </div>
+                <div class="form-group mb-3">
+                    <label>Date Of Birth*</label>
+                    <input type="date" class="form-control" name="dob" required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Gender*</label>
+                    <input type="radio" value="Male" name="gender" ngModel>
+                    Male
+
+                    <input type="radio" name="gender" value="Female" ngModel>
+                    Female
+
+                    <input type="radio" name="gender" value="Other" ngModel>
+                    Other
+                </div>
+
+                <div class="form-group- mb-3">
+                    <label>Nationality*</label>
+                    <input type="text" class="form-control" name="nationality" ngModel required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Aadhaar Number*</label>
+                    <input type="text" class="form-control" name="aadhaarNo" ngModel required>
+                </div>
+                <div class="form-group mb-3">
+                    <label>Marital Status*</label>
+                    <select class="form-control" name="maritalStatus" ngModel required>
+                        <option>Single</option>
+                        <option>Married</option>
+                        <option>Divorced</option>
+                    </select>
+                </div>
+                <div class="form group-mb-3">
+                    <label>Password Type*</label>
+                    <select class="form-control" name="passportType" ngModel required>
+                        <option value="">Select Passport Type</option>
+                        <option>Ordinary</option>
+                        <option>Diplomatic</option>
+                        <option>Official</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Address*</label>
+                    <textarea class="form-control" name="address" ngModel required>
+
+                    </textarea>
+                </div>
+                <div class="form-group mb-3">
+                    <label>City*</label>
+                    <input type="text" class="form-control" name="city" ngModel required>
+                </div>
+                <div class="form-group mb-3">
+                    <label>State*</label>
+                    <input type="text" class="form-control" name="state" ngModel required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Pincode*</label>
+                    <input type="text" class="form-control" name="Pincode" ngModel required>
+                </div>
+                <div class="form-group mb-3">
+                    <label>Documents Submitted</label><br>
+                    <input type="checkbox" name="aadhaarCard" ngModel>
+                    Aadhaar Card
+                    <input type="checkbox" name="panCard" ngModel>
+                    PAN Card
+                    <input type="checkbox" name="birthCertificate" ngModel>
+                    Birth Certificate
+                </div>
+                <div class="form-group mb-3">
+                    <label>Emergency Contact Number*</label>
+                    <input type="text" class="form-control" name="emergencyContact" ngModel required>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Terms</label>
+                    <input type="checkbox" name="terms" ngModel required>
+                    I declare that all information is correct.
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-success " [disabled]="passportForm.invalid">
+                        Apply Passport
+                    </button>
+                    <button type="reset" class="btn btn-danger">Reset</button>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
